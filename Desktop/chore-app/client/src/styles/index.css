@@ -1,0 +1,502 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f3f2f1;
+  color: #323130;
+  line-height: 1.5;
+}
+
+/* ===== App Layout ===== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: #0078d4;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 48px;
+  gap: 32px;
+}
+
+.navbar-title {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.navbar-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.navbar-tab {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 12px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.navbar-tab:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-tab.active {
+  color: white;
+  border-bottom-color: white;
+}
+
+/* ===== Calendar Layout ===== */
+.calendar-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.calendar-main {
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+}
+
+.calendar-sidebar {
+  width: 300px;
+  border-left: 1px solid #edebe9;
+  background: white;
+  overflow-y: auto;
+}
+
+/* ===== Calendar ===== */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.calendar-title {
+  font-size: 20px;
+  font-weight: 600;
+  min-width: 200px;
+}
+
+.cal-nav-btn {
+  background: white;
+  border: 1px solid #d2d0ce;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.cal-nav-btn:hover {
+  background: #f3f2f1;
+}
+
+.today-btn {
+  background: white;
+  border: 1px solid #d2d0ce;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: background 0.15s;
+}
+
+.today-btn:hover {
+  background: #f3f2f1;
+}
+
+/* ===== Calendar Grid ===== */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: white;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.calendar-day-header {
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #605e5c;
+  background: #faf9f8;
+  border-bottom: 1px solid #edebe9;
+}
+
+/* ===== Calendar Day Cell ===== */
+.calendar-day {
+  min-height: 100px;
+  padding: 4px 6px;
+  border: 1px solid #edebe9;
+  border-top: none;
+  border-left: none;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.calendar-day:hover {
+  background: #f3f2f1;
+}
+
+.calendar-day.other-month {
+  background: #faf9f8;
+}
+
+.calendar-day.other-month .day-number {
+  color: #a19f9d;
+}
+
+.calendar-day.today {
+  background: #e8f4fd;
+}
+
+.calendar-day.today .day-number {
+  background: #0078d4;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-number {
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
+.day-chores {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ===== Chore Chip ===== */
+.chore-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #f0f0f0;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.chore-chip:hover {
+  background: #e1dfdd;
+}
+
+.assignee-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chore-chip-title {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.more-chores {
+  font-size: 11px;
+  color: #605e5c;
+  padding: 0 6px;
+}
+
+/* ===== Chore List (Sidebar) ===== */
+.chore-list {
+  padding: 16px;
+}
+
+.chore-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.chore-list-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chore-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chore-list-item {
+  padding: 10px 12px;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chore-list-item:hover {
+  border-color: #0078d4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chore-list-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.chore-list-item-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chore-list-item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.recurrence-badge {
+  background: #e8f4fd;
+  color: #0078d4;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 8px;
+  width: 440px;
+  max-width: 95vw;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #605e5c;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.modal-close:hover {
+  color: #323130;
+}
+
+/* ===== Chore Form ===== */
+.chore-form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chore-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #323130;
+}
+
+.chore-form input,
+.chore-form select {
+  padding: 8px 12px;
+  border: 1px solid #d2d0ce;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.chore-form input:focus,
+.chore-form select:focus {
+  border-color: #0078d4;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background: #0078d4;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #006cbe;
+}
+
+.btn-secondary {
+  background: white;
+  border-color: #d2d0ce;
+  color: #323130;
+}
+
+.btn-secondary:hover {
+  background: #f3f2f1;
+}
+
+.btn-danger {
+  background: #d13438;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #a4262c;
+}
+
+/* ===== Team Manager ===== */
+.team-layout {
+  flex: 1;
+  padding: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.team-manager h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.add-member-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.add-member-form input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #d2d0ce;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.add-member-form input:focus {
+  border-color: #0078d4;
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+}
+
+.member-name {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.member-chore-count {
+  font-size: 12px;
+  color: #605e5c;
+}
+
+/* ===== Empty State ===== */
+.empty-message {
+  color: #a19f9d;
+  font-size: 14px;
+  text-align: center;
+  padding: 24px;
+}
