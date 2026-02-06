@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { Chore, Member, Recurrence } from '../types';
-import { generateId } from '../utils';
+import { generateId, TIME_SLOTS, formatTime12h } from '../utils';
 
 interface ChoreFormProps {
   chore: Chore | null;
@@ -15,6 +15,7 @@ export default function ChoreForm({ chore, members, initialDate, onSave, onDelet
   const [title, setTitle] = useState('');
   const [assigneeId, setAssigneeId] = useState('');
   const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
   const [recurrence, setRecurrence] = useState<Recurrence>('none');
   const [recurrenceEnd, setRecurrenceEnd] = useState('');
 
@@ -23,12 +24,14 @@ export default function ChoreForm({ chore, members, initialDate, onSave, onDelet
       setTitle(chore.title);
       setAssigneeId(chore.assigneeId);
       setDate(chore.date);
+      setTime(chore.time || '');
       setRecurrence(chore.recurrence);
       setRecurrenceEnd(chore.recurrenceEnd || '');
     } else {
       setTitle('');
       setAssigneeId(members[0]?.id || '');
       setDate(initialDate || new Date().toISOString().split('T')[0]);
+      setTime('');
       setRecurrence('none');
       setRecurrenceEnd('');
     }
@@ -43,6 +46,7 @@ export default function ChoreForm({ chore, members, initialDate, onSave, onDelet
       title: title.trim(),
       assigneeId,
       date,
+      time: time || null,
       recurrence,
       recurrenceEnd: recurrenceEnd || null,
     });
@@ -86,6 +90,16 @@ export default function ChoreForm({ chore, members, initialDate, onSave, onDelet
               onChange={(e) => setDate(e.target.value)}
               required
             />
+          </label>
+
+          <label>
+            Time (optional)
+            <select value={time} onChange={(e) => setTime(e.target.value)}>
+              <option value="">No time</option>
+              {TIME_SLOTS.map((slot) => (
+                <option key={slot} value={slot}>{formatTime12h(slot)}</option>
+              ))}
+            </select>
           </label>
 
           <label>

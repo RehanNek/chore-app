@@ -10,6 +10,7 @@ export interface Chore {
   title: string;
   assigneeId: string;
   date: string;
+  time: string | null;
   recurrence: Recurrence;
   recurrenceEnd: string | null;
 }

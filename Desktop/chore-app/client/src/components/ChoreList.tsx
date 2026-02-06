@@ -1,5 +1,5 @@
 import type { Chore, Member } from '../types';
-import { getAssigneeColor } from '../utils';
+import { getAssigneeColor, formatTime12h } from '../utils';
 
 interface ChoreListProps {
   chores: Chore[];
@@ -48,7 +48,7 @@ export default function ChoreList({ chores, members, onChoreClick, onAddClick }:
                 <span className="chore-list-item-title">{chore.title}</span>
               </div>
               <div className="chore-list-item-meta">
-                <span>{member?.name || 'Unassigned'}</span>
+                <span>{member?.name || 'Unassigned'}{chore.time ? ` \u00b7 ${formatTime12h(chore.time)}` : ''}</span>
                 <span className="recurrence-badge">{recurrenceLabel(chore.recurrence)}</span>
               </div>
             </div>

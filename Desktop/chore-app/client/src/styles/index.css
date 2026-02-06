@@ -225,6 +225,13 @@ body {
   flex-shrink: 0;
 }
 
+.chore-chip-time {
+  font-size: 10px;
+  color: #605e5c;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
 .chore-chip-title {
   font-size: 11px;
   white-space: nowrap;

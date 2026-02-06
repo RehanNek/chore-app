@@ -1,5 +1,5 @@
 import type { ChoreOccurrence, Member } from '../types';
-import { getAssigneeColor } from '../utils';
+import { getAssigneeColor, formatTime12h } from '../utils';
 
 interface CalendarDayProps {
   date: Date;
@@ -53,7 +53,8 @@ export default function CalendarDay({
               className="assignee-dot"
               style={{ backgroundColor: getAssigneeColor(getMemberIndex(occ.chore.assigneeId)) }}
             />
-            <span className="chore-chip-title" title={`${occ.chore.title} - ${getMemberName(occ.chore.assigneeId)}`}>
+            <span className="chore-chip-title" title={`${occ.chore.title} - ${getMemberName(occ.chore.assigneeId)}${occ.chore.time ? ` @ ${formatTime12h(occ.chore.time)}` : ''}`}>
+              {occ.chore.time && <span className="chore-chip-time">{formatTime12h(occ.chore.time)}</span>}
               {occ.chore.title}
             </span>
           </div>
