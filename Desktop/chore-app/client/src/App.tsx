@@ -1,6 +1,6 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import type { Chore, Member } from './types';
-import { getChores, saveChores, getMembers, saveMembers } from './store';
+import { getChores, saveChores, getMembers, saveMembers, onSync } from './store';
 import Navbar from './components/Navbar';
 import Calendar from './components/Calendar';
 import ChoreList from './components/ChoreList';
@@ -18,6 +18,14 @@ export default function App() {
   const [showForm, setShowForm] = useState(false);
   const [editingChoreId, setEditingChoreId] = useState<string | null>(null);
   const [initialDate, setInitialDate] = useState<string | null>(null);
+
+  // Listen for changes from other tabs
+  useEffect(() => {
+    return onSync((msg) => {
+      if (msg.type === 'chores') setChores(msg.data);
+      if (msg.type === 'members') setMembers(msg.data);
+    });
+  }, []);
 
   const editingChore = editingChoreId ? chores.find((c) => c.id === editingChoreId) || null : null;
 
